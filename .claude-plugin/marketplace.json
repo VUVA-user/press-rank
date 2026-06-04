@@ -1,0 +1,19 @@
+{
+  "name": "press-rank",
+  "owner": {
+    "name": "PressRank contributors",
+    "url": "https://github.com/VUVAX/press-rank"
+  },
+  "plugins": [
+    {
+      "id": "press-rank",
+      "name": "PressRank",
+      "description": "AI article engine for WordPress: research, write, and optimize SEO + GEO content, then publish via the WordPress REST API.",
+      "version": "1.0.0",
+      "source": "./",
+      "license": "MIT",
+      "homepage": "https://github.com/VUVAX/press-rank",
+      "keywords": ["seo", "geo", "wordpress", "content-writing", "schema"]
+    }
+  ]
+}

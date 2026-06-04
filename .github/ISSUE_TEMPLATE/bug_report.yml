@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in a skill or command didn't work as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you run and what went wrong?
+      placeholder: "I ran /press:write ... and ..."
+    validations:
+      required: true
+  - type: input
+    id: command-or-skill
+    attributes:
+      label: Command or skill
+      placeholder: "/press:publish  or  geo-optimizer"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Claude Code vX.Y, macOS / Windows / Linux"
+  - type: checkboxes
+    id: no-secrets
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have NOT included any credentials, API keys, or private content in this report
+          required: true

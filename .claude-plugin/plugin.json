@@ -1,0 +1,29 @@
+{
+  "id": "press-rank",
+  "name": "PressRank",
+  "version": "1.0.0",
+  "description": "AI article engine for WordPress: research, write, and optimize SEO + GEO content, then publish via the WordPress REST API. 7 skills + 8 commands for Claude Code.",
+  "author": "PressRank contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/VUVAX/press-rank",
+  "repository": "https://github.com/VUVAX/press-rank",
+  "keywords": [
+    "seo",
+    "geo",
+    "wordpress",
+    "content-writing",
+    "blog",
+    "schema",
+    "claude-code"
+  ],
+  "commands": "./commands",
+  "skills": [
+    "./skills/wp-article-writer",
+    "./skills/keyword-mapper",
+    "./skills/geo-optimizer",
+    "./skills/meta-yoast",
+    "./skills/schema-builder",
+    "./skills/internal-linker",
+    "./skills/content-refresher"
+  ]
+}

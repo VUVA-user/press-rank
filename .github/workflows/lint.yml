@@ -1,0 +1,46 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Every skill has a SKILL.md
+        run: |
+          fail=0
+          for dir in skills/*/; do
+            if [ ! -f "${dir}SKILL.md" ]; then
+              echo "::error::Missing SKILL.md in ${dir}"
+              fail=1
+            fi
+          done
+          exit $fail
+
+      - name: Validate JSON files
+        run: |
+          fail=0
+          while IFS= read -r f; do
+            if ! python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$f"; then
+              echo "::error::Invalid JSON: $f"
+              fail=1
+            fi
+          done < <(find . -name '*.json' -not -path './node_modules/*')
+          exit $fail
+
+      - name: No committed secrets
+        run: |
+          if [ -f .env ]; then
+            echo "::error::.env must never be committed"
+            exit 1
+          fi
+          if git ls-files | grep -E '(^|/)\.env$|credentials/|-credentials\.json$'; then
+            echo "::error::Tracked credential file detected"
+            exit 1
+          fi
+          echo "OK: no secrets tracked"

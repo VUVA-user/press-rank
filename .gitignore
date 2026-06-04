@@ -1,0 +1,42 @@
+# --- Secrets & credentials (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials/
+*-credentials.json
+secrets.*
+wp-app-password*
+*.token
+
+# --- Generated working content ---
+research/
+drafts/
+rewrites/
+out/
+exports/
+*.local.md
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Python (optional helpers) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Node (optional tooling) ---
+node_modules/
+npm-debug.log*
+.pnpm-debug.log*
+
+# --- Logs ---
+*.log
